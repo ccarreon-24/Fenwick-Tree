@@ -1,8 +1,9 @@
 #include "fenwick.h"
 #include <stddef.h>
+#include <stdlib.h>
 
 int fenwick_init(BIT* t, size_t n){
-    if(!t) return 0;
+    if(!t || n == 0) return 0;
     
     t->tree = (int*)malloc(sizeof(int) * n);
 

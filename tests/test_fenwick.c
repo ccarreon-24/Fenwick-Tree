@@ -2,6 +2,13 @@
 #include <assert.h>
 
 int main(){
-    
+    BIT t;
+    assert(fenwick_init(&t, 0) == 0);
+    assert(fenwick_init(&t, 3) == 1);
+    t.tree[0] = 1;
+    t.tree[1] = 2;
+    t.tree[2] = 3;
+    fenwick_free(&t);
+    assert(t.tree == NULL);
     return 0;
 }
