@@ -26,6 +26,10 @@ int fenwick_getcumul(BIT* t, size_t idx){
     (void)idx;
     return 0;
 }
-void fenwick_tree(BIT* t){
-    (void)t;
+void fenwick_free(BIT* t){
+    if(!t) return;
+
+    free(t->tree);
+    t->tree = NULL;
+    t->n = 0;
 }
