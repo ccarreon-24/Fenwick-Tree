@@ -2,10 +2,9 @@
 #define FENWICK_H
 #include <stddef.h>
 
-#define MAX_SIZE 100
 
 typedef struct BIT{
-    int tree[MAX_SIZE];
+    int *tree;
     size_t n;
 } BIT;
 
