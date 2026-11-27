@@ -1,9 +1,18 @@
 #include "fenwick.h"
 #include <stddef.h>
 
-void fenwick_init(BIT* t, size_t n){
-    (void)t;
-    (void)n;
+int fenwick_init(BIT* t, size_t n){
+    if(!t) return 0;
+    
+    t->tree = (int*)malloc(sizeof(int) * n);
+
+    if(!t->tree) return 0;
+
+    for(int i = 0; i < n; i++)
+        t->tree[i] = 0;
+    t->n = n;
+
+    return 1;
 }
 
 void fenwick_update(BIT* t, size_t idx, int val){
