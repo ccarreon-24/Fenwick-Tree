@@ -11,6 +11,8 @@ int main(){
     t.tree[0] = 1;
     t.tree[1] = 2;
     t.tree[2] = 3;
+
+    assert(fenwick_getcumul(&t, 3) == 6);
     fenwick_free(&t);
     assert(t.tree == NULL);
     return 0;
