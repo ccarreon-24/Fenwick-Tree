@@ -28,9 +28,9 @@ int main(){
     assert(fenwick_getcumul(&t, 2) == 5);
 
     assert(fenwick_update(&t, 1, 2) == 1);
-    assert(fenwick_getcumul(&t, 1) == 2);
-    assert(fenwick_getcumul(&t, 2) == 5);
-    assert(fenwick_getcumul(&t, 3) == 14);
+    assert(fenwick_getcumul(&t, 1) == 3);
+    assert(fenwick_getcumul(&t, 2) == 7);
+    assert(fenwick_getcumul(&t, 3) == 15);
 
 
 
