@@ -3,14 +3,19 @@
 #include <stdlib.h>
 
 int fenwick_init(BIT* t, size_t n){
-    if(!t || n <= 0) return 0;
-    
-    t->tree = (int*)malloc(sizeof(int) * n);
+    if(!t) return 0;
 
+    t->tree = NULL;
+    t->n = 0;
+
+    if(n == 0) return 0;
+    
+    t->tree = (int*)malloc(sizeof(int) * (n + 1));
     if(!t->tree) return 0;
 
     for(int i = 0; i < n; i++)
         t->tree[i] = 0;
+    
     t->n = n;
 
     return 1;
