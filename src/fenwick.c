@@ -3,7 +3,7 @@
 #include <stdlib.h>
 
 int fenwick_init(BIT* t, size_t n){
-    if(!t || n == 0) return 0;
+    if(!t || n <= 0) return 0;
     
     t->tree = (int*)malloc(sizeof(int) * n);
 
@@ -23,7 +23,7 @@ void fenwick_update(BIT* t, size_t idx, int val){
 }
 
 int fenwick_getcumul(BIT* t, size_t idx){
-    if(t->n == 0) return 0;
+    if(!t || t->n == 0) return 0;
 
     int sum = t->tree[0];
     while(idx > 0){
