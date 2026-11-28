@@ -13,6 +13,7 @@ int fenwick_update(BIT* t, size_t idx, int val);
 int fenwick_getcumul(BIT* t, size_t idx);
 void fenwick_free(BIT* t);
 
+int fenwick_range(BIT* t, size_t l, size_t r);
 
 
 

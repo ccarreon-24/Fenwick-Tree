@@ -49,3 +49,9 @@ void fenwick_free(BIT* t){
     t->tree = NULL;
     t->n = 0;
 }
+
+int fenwick_range(BIT* t, size_t l, size_t r){
+    if(!t || !t->tree || l == 0 || l > r) return 0;
+
+    return fenwick_getcumul(t, r) - fenwick_getcumul(t, l - 1);
+}
