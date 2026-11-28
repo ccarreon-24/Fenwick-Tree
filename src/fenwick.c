@@ -22,11 +22,11 @@ int fenwick_init(BIT* t, size_t n){
 }
 
 void fenwick_update(BIT* t, size_t idx, int val){
-    if(!t || idx > t->n) return;
+    if(!t || !t->tree || idx == 0 || idx > t->n) return;
 
     while(idx <= t->n){
         t->tree[idx] += val;
-        idx += (idx & -idx);
+        idx += idx - (idx & (idx - 1));
     }
 }
 
