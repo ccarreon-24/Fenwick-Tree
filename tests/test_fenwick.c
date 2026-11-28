@@ -4,6 +4,7 @@
 int main(){
     BIT t;
     assert(fenwick_init(&t, 0) == 0);
+    assert(fenwick_getcumul(&t, 0) == 0);
     assert(fenwick_init(&t, 3) == 1);
     t.tree[0] = 1;
     t.tree[1] = 2;
