@@ -45,7 +45,18 @@ int main(){
 
     fenwick_free(&t);
     assert(t.tree == NULL);
-    
+   
+    int arr[] = {5, 3, 2, -3, 7};
+    size_t n = 5;
+
+    BIT f;
+    assert(fenwick_init(&f, n) == 1);
+
+    for(size_t i = 0; i < n; i++)
+        assert(fenwick_update(&f, i + 1, arr[i]) == 1);
+
+
+
     printf("Todos los tests son correctos\n");
     return 0;
 
