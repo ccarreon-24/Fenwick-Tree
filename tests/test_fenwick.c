@@ -55,7 +55,14 @@ int main(){
     for(size_t i = 0; i < n; i++)
         assert(fenwick_update(&f, i + 1, arr[i]) == 1);
 
+    assert(fenwick_getcumul(&f, 3) == 10);
+    assert(fenwick_getcumul(&f, 5) == 14);
 
+    assert(fenwick_range(&f, 1, 5) == 14);
+    assert(fenwick_range(&f, 2, 4) == 2);
+    
+    fenwick_free(&f);
+    assert(f.tree == NULL);
 
     printf("Todos los tests son correctos\n");
     return 0;
