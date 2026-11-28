@@ -1,5 +1,6 @@
 #include "../src/fenwick.h"
 #include <assert.h>
+#include <stdio.h>
 
 int main(){
     BIT t;
@@ -33,8 +34,15 @@ int main(){
     assert(fenwick_getcumul(&t, 3) == 15);
 
 
+    assert(fenwick_update(&t, 1, 100) == 1);
+    assert(fenwick_getcumul(&t, 1) == 103);
+    assert(fenwick_getcumul(&t, 2) == 107);
+    assert(fenwick_getcumul(&t, 3) == 115);
 
     fenwick_free(&t);
     assert(t.tree == NULL);
+    
+    printf("Todos los tests son correctos\n");
     return 0;
+
 }
