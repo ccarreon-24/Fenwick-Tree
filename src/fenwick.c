@@ -17,9 +17,12 @@ int fenwick_init(BIT* t, size_t n){
 }
 
 void fenwick_update(BIT* t, size_t idx, int val){
-    (void)t;
-    (void)idx;
-    (void)val;
+    if(!t || idx > t->n) return;
+
+    while(idx <= t->n){
+        t->tree[idx] += val;
+        idx += (idx & -idx);
+    }
 }
 
 int fenwick_getcumul(BIT* t, size_t idx){
