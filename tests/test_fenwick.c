@@ -52,8 +52,7 @@ int main(){
     BIT f;
     assert(fenwick_init(&f, n) == 1);
 
-    for(size_t i = 0; i < n; i++)
-        assert(fenwick_update(&f, i + 1, arr[i]) == 1);
+    assert(fenwick_fill(&f, arr, 5) == 1);
 
     assert(fenwick_getcumul(&f, 3) == 10);
     assert(fenwick_getcumul(&f, 5) == 14);
@@ -63,7 +62,7 @@ int main(){
     
     fenwick_free(&f);
     assert(f.tree == NULL);
-
+    
     printf("Todos los tests son correctos\n");
     return 0;
 
