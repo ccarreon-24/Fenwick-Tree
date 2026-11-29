@@ -28,6 +28,31 @@ int main(){
         fenwick_free(&t);
         return 0;
     }
+    
+    size_t R = 10000000;
+    clock_t inicio, fin;
+
+    volatile int sink = 0;
+
+    inicio = clock();
+    for(size_t r = 0; r < R; r++)
+        sink += arrcumulado(arr, 7);
+    fin = clock();
+
+    double narr = ((double)(fin - inicio) * 1e9 / CLOCKS_PER_SEC) / R;
+
+    inicio = clock();
+    for(size_t r = 0; r < R; r++)
+        sink += fenwick_getcumul(&t, 8);
+    fin = clock();
+
+    double nfen = ((double)(fin - inicio) * 1e9 / CLOCKS_PER_SEC) / R;
+
+    printf("Arreglo: %.2f ns por consulta\n", narr);
+    printf("Arbol fenwick: %.2f ns por consulta\n", nfen);
+
+    free(arr);
+    fenwick_free(&t); 
 
     return 0;
 }
