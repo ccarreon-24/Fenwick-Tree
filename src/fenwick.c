@@ -13,7 +13,7 @@ int fenwick_init(BIT* t, size_t n){
     t->tree = (int*)malloc(sizeof(int) * (n + 1));
     if(!t->tree) return 0;
 
-    for(int i = 0; i < n; i++)
+    for(int i = 0; i <= n; i++)
         t->tree[i] = 0;
     
     t->n = n;
