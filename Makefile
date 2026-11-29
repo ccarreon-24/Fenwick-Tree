@@ -9,6 +9,6 @@ experimentos: src/fenwick.c experimentos/operations.c
 	$(CC) src/fenwick.c experimentos/operations.c -o experiment
 
 clean:
-	rm -f test experimentos
+	rm -f test experiment
 
 .PHONY: all test experiment clean
