@@ -50,7 +50,7 @@ int main(){
 
         double nfen = ((double)(fin - inicio) * 1e9 / CLOCKS_PER_SEC) / R;
         
-        printf("Tamaño del arreglo: %ld", n);
+        printf("Tamaño del arreglo: %ld\n", n);
         printf("Arreglo: %.2f ns por consulta\n", narr);
         printf("Arbol fenwick: %.2f ns por consulta\n", nfen);
 
