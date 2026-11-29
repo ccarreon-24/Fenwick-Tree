@@ -63,8 +63,10 @@ int fenwick_fill(BIT* t, int a[], size_t n){
     int k = 1;
     size_t i = 0;
 
-    while(k)
-        k = fenwick_update(t, i + 1, a[i++]);
+    while(k){
+        k = fenwick_update(t, i + 1, a[i]);
+        i++;
+    }
 
-    return i == n;
+    return i > n;
 }
