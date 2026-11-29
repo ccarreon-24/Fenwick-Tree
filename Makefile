@@ -11,4 +11,4 @@ experimentos: src/fenwick.c experimentos/operations.c
 clean:
 	rm -f test experiment
 
-.PHONY: all test experiment clean
+.PHONY: all test experimentos clean
