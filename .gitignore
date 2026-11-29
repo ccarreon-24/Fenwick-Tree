@@ -1,4 +1,5 @@
 test
+experiment
 *.o
 *.out
 *.swp
