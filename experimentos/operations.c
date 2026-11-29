@@ -26,7 +26,7 @@ int main(){
         BIT t;
         if(!fenwick_init(&t, n)) return 0;
 
-        if(!fenwick_fill(&t, datos, n)){
+        if(!fenwick_fill(&t, arr, n)){
             fenwick_free(&t);
             return 0;
         }
@@ -50,7 +50,7 @@ int main(){
 
         double nfen = ((double)(fin - inicio) * 1e9 / CLOCKS_PER_SEC) / R;
         
-        printf("Tamaño del arreglo: %d", n);
+        printf("Tamaño del arreglo: %ld", n);
         printf("Arreglo: %.2f ns por consulta\n", narr);
         printf("Arbol fenwick: %.2f ns por consulta\n", nfen);
 
