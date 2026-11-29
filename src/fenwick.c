@@ -55,3 +55,15 @@ int fenwick_range(BIT* t, size_t l, size_t r){
 
     return fenwick_getcumul(t, r) - fenwick_getcumul(t, l - 1);
 }
+
+void fenwick_fill(BIT* t, int a[], size_t n){
+    
+    if(t->n != n) return;
+
+    for(size_t i = 0; i < n; i++){
+        t->tree[i] += a[i];    
+        fenwick_update(t, n);
+    }
+
+    return;
+}
