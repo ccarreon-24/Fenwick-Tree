@@ -21,31 +21,32 @@ int main(){
         if(!arr) return 0;
 
         for(int i = 0; i < n; i++)
-            arr[i] = (i + 1) % n;
+            arr[i] = (i % 10) + 1;
 
         BIT t;
         if(!fenwick_init(&t, n)) return 0;
 
         if(!fenwick_fill(&t, arr, n)){
+            free(arr);
             fenwick_free(&t);
             return 0;
         }
     
-        size_t R = 10000000;
+        size_t R = 50000;
         clock_t inicio, fin;
 
         volatile int sink = 0;
 
         inicio = clock();
         for(size_t r = 0; r < R; r++)
-            sink += arrcumulado(arr, 100);
+            sink += arrcumulado(arr, n);
         fin = clock();
 
         double narr = ((double)(fin - inicio) * 1e9 / CLOCKS_PER_SEC) / R;
 
         inicio = clock();
         for(size_t r = 0; r < R; r++)
-            sink += fenwick_getcumul(&t, 101);
+            sink += fenwick_getcumul(&t, n + 1);
         fin = clock();
 
         double nfen = ((double)(fin - inicio) * 1e9 / CLOCKS_PER_SEC) / R;
