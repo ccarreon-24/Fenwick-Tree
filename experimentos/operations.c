@@ -17,16 +17,11 @@ int main(){
 
     for(size_t p = 0; p < n_t; p++){ 
         size_t n = tamanos[p];
-        int* datos = (int*)malloc(sizeof(int) * n);
         int* arr = (int*)malloc(sizeof(int)* n);
+        if(!arr) return 0;
 
-        if(!datos || !arr){
-            free(datos);
-            free(arr);
-            return 0;
-        }
         for(int i = 0; i < n; i++)
-            arr[i] = arr[i] = datos[i];
+            arr[i] = (i + 1) % n;
 
         BIT t;
         if(!fenwick_init(&t, n)) return 0;
