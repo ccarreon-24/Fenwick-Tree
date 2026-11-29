@@ -38,18 +38,19 @@ int main(){
 
         inicio = clock();
         for(size_t r = 0; r < R; r++)
-            sink += arrcumulado(arr, 7);
+            sink += arrcumulado(arr, 100);
         fin = clock();
 
         double narr = ((double)(fin - inicio) * 1e9 / CLOCKS_PER_SEC) / R;
 
         inicio = clock();
         for(size_t r = 0; r < R; r++)
-            sink += fenwick_getcumul(&t, 8);
+            sink += fenwick_getcumul(&t, 101);
         fin = clock();
 
         double nfen = ((double)(fin - inicio) * 1e9 / CLOCKS_PER_SEC) / R;
-
+        
+        printf("Tamaño del arreglo: %d", n);
         printf("Arreglo: %.2f ns por consulta\n", narr);
         printf("Arbol fenwick: %.2f ns por consulta\n", nfen);
 
