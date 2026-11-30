@@ -8,7 +8,7 @@ int MaxCrossings(int wires[], size_t n){
 
   int maxcross = 0;
   for(size_t i = 0; i < n; i++){
-    maxcross += fenwick_getcumul(&t, n) - fenwick_getcumul(&t, wires[i]);
+    maxcross += fenwick_getcumul(&t, n) - fenwick_getcumul(&t, wires[i] - 1);
     fenwick_update(&t, wires[i], 1);
   }
 
