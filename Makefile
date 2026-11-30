@@ -8,6 +8,9 @@ test: src/fenwick.c tests/test_fenwick.c
 experimentos: src/fenwick.c experimentos/operations.c
 	$(CC) src/fenwick.c experimentos/operations.c -o experiment
 
+codeforces: src/fenwick.c codeforces/MaxCrossings.c
+	$(CC)	src/fenwick.c codeforces/MaxCrossings.c -o maxcross
+
 clean:
 	rm -f test experiment
 
