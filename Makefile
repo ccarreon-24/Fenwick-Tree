@@ -9,9 +9,9 @@ experimentos: src/fenwick.c experimentos/operations.c
 	$(CC) src/fenwick.c experimentos/operations.c -o experiment
 
 codeforces: src/fenwick.c codeforces/MaxCrossings.c
-	$(CC)	src/fenwick.c codeforces/MaxCrossings.c -o maxcross
+	$(CC) src/fenwick.c codeforces/MaxCrossings.c -o maxcross
 
 clean:
-	rm -f test experiment
+	rm -f test experiment maxcross
 
-.PHONY: all test experimentos clean
+.PHONY: all test experimentos codeforces clean
